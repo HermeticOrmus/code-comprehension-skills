@@ -15,6 +15,10 @@
   <img src="https://img.shields.io/badge/Claude_Code-aa8142?style=flat-square&logo=anthropic&logoColor=white" alt="Claude Code" />
 </p>
 
+<p align="center">
+  <a href="#install">Install with one line</a>
+</p>
+
 ---
 
 ## The problem
@@ -36,6 +40,37 @@ Full protocol: [`CLAUDE.md`](CLAUDE.md). Worked walkthroughs: [`EXAMPLES.md`](EX
 
 ## Install
 
+### With one line, as a Claude Code plugin
+
+```bash
+claude plugin install code-comprehension-skills --marketplace HermeticOrmus/code-comprehension-skills
+```
+
+This adds the repository as a plugin marketplace and installs its one plugin. The skill then loads in every session as `code-comprehension-skills:explore-code`. The one-step form needs Claude Code 2.1.275 or later. The same in two steps:
+
+```bash
+claude plugin marketplace add HermeticOrmus/code-comprehension-skills
+claude plugin install code-comprehension-skills@code-comprehension-skills
+```
+
+### With one line, through the skills CLI
+
+The [`skills`](https://skills.sh/docs) CLI reads the same [`skills/`](skills/) directory. List what the repository holds, then install it for Claude Code under `~/.claude/skills/`:
+
+```bash
+npx skills add HermeticOrmus/code-comprehension-skills --list
+npx skills add HermeticOrmus/code-comprehension-skills -g -a claude-code -y
+```
+
+### By hand, as a Claude Code skill
+
+The fallback when you want neither tool: clone the repository and copy [`skills/explore-code/`](skills/explore-code/) into `~/.claude/skills/`.
+
+```bash
+git clone https://github.com/HermeticOrmus/code-comprehension-skills
+mkdir -p ~/.claude/skills && cp -r code-comprehension-skills/skills/explore-code ~/.claude/skills/
+```
+
 ### As a project CLAUDE.md
 
 Drop [`CLAUDE.md`](CLAUDE.md) at the root of your repository. Claude Code picks it up automatically. Merge with existing project instructions if any.
@@ -44,16 +79,12 @@ Drop [`CLAUDE.md`](CLAUDE.md) at the root of your repository. Claude Code picks 
 curl -o CLAUDE.md https://raw.githubusercontent.com/HermeticOrmus/code-comprehension-skills/main/CLAUDE.md
 ```
 
-### As a Claude Code skill
-
-The same content is packaged as a skill under [`skills/explore-code/`](skills/explore-code/) for `~/.claude/skills/`. See the `SKILL.md` inside for installation.
-
 ### As a slash command
 
 Save the protocol as a command so you can invoke it on demand:
 
 ```bash
-curl -o ~/.claude/commands/explore-code.md https://raw.githubusercontent.com/HermeticOrmus/code-comprehension-skills/main/CLAUDE.md
+mkdir -p ~/.claude/commands && curl -o ~/.claude/commands/explore-code.md https://raw.githubusercontent.com/HermeticOrmus/code-comprehension-skills/main/CLAUDE.md
 ```
 
 Then run `/explore-code` in any Claude Code session to orient in the current repository.

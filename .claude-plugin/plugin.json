@@ -1,0 +1,12 @@
+{
+  "name": "code-comprehension-skills",
+  "description": "One skill for understanding an unfamiliar codebase: purpose and entry points, directory map, one traced flow, core abstractions",
+  "author": {
+    "name": "HermeticOrmus",
+    "url": "https://github.com/HermeticOrmus"
+  },
+  "homepage": "https://github.com/HermeticOrmus/code-comprehension-skills",
+  "repository": "https://github.com/HermeticOrmus/code-comprehension-skills",
+  "license": "MIT",
+  "keywords": ["codebase", "exploration", "onboarding", "architecture", "skills"]
+}
