@@ -1,0 +1,15 @@
+{
+  "name": "code-comprehension-skills",
+  "description": "One skill for understanding an unfamiliar codebase with Claude Code",
+  "owner": {
+    "name": "HermeticOrmus",
+    "url": "https://github.com/HermeticOrmus"
+  },
+  "plugins": [
+    {
+      "name": "code-comprehension-skills",
+      "source": "./",
+      "description": "One skill for understanding an unfamiliar codebase: purpose and entry points, directory map, one traced flow, core abstractions"
+    }
+  ]
+}
